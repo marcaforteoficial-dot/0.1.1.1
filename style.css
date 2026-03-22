@@ -273,6 +273,7 @@ button { cursor: pointer; border: none; background: none; font-family: inherit; 
   width: auto;
   object-fit: contain;
   display: block;
+  mix-blend-mode: screen;
 }
 
 .footer-logo-img {
@@ -281,6 +282,7 @@ button { cursor: pointer; border: none; background: none; font-family: inherit; 
   object-fit: contain;
   display: block;
   margin-bottom: 14px;
+  mix-blend-mode: screen;
 }
 
 /* Logo placeholder */
@@ -958,6 +960,28 @@ button { cursor: pointer; border: none; background: none; font-family: inherit; 
   border-bottom: 1px solid var(--border-dark);
 }
 
+/* Aviso destaque — quebra objeção */
+.how-highlight {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  background: rgba(201, 162, 39, 0.07);
+  border: 1px solid rgba(201, 162, 39, 0.28);
+  border-left: 3px solid var(--gold);
+  border-radius: var(--radius);
+  padding: 14px 22px;
+  margin: -20px auto 52px;
+  max-width: 680px;
+  color: rgba(255,255,255,0.75);
+  font-size: 0.93rem;
+  line-height: 1.55;
+}
+
+.how-highlight svg {
+  color: var(--gold);
+  flex-shrink: 0;
+}
+
 .steps-wrapper {
   position: relative;
   margin-bottom: 56px;
@@ -966,8 +990,8 @@ button { cursor: pointer; border: none; background: none; font-family: inherit; 
 .steps-line {
   position: absolute;
   top: 28px;
-  left: calc(25% - 0px);
-  right: calc(25% - 0px);
+  left: 12.5%;
+  right: 12.5%;
   height: 1px;
   background: linear-gradient(90deg, transparent, var(--border-gold), var(--gold), var(--border-gold), transparent);
   z-index: 0;
@@ -976,16 +1000,28 @@ button { cursor: pointer; border: none; background: none; font-family: inherit; 
 .steps-grid {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
-  gap: 24px;
+  gap: 20px;
   position: relative;
   z-index: 1;
 }
 
-.step-card { text-align: center; padding: 0 12px; }
+.step-card {
+  text-align: center;
+  padding: 28px 16px 24px;
+  background: var(--dark-3);
+  border: 1px solid var(--border-dark);
+  border-radius: var(--radius-lg);
+  transition: border-color var(--transition), transform var(--transition);
+}
+
+.step-card:hover {
+  border-color: var(--border-gold);
+  transform: translateY(-3px);
+}
 
 .step-number {
   font-family: var(--font-impact);
-  font-size: 2.8rem;
+  font-size: 2.6rem;
   color: var(--gold);
   line-height: 1;
   margin-bottom: 16px;
@@ -999,23 +1035,51 @@ button { cursor: pointer; border: none; background: none; font-family: inherit; 
   bottom: -8px;
   left: 50%;
   transform: translateX(-50%);
-  width: 28px;
+  width: 24px;
   height: 2px;
   background: var(--gold);
+  opacity: 0.6;
 }
 
 .step-title {
   font-family: var(--font-display);
-  font-size: 0.95rem;
+  font-size: 0.9rem;
   font-weight: 700;
   color: var(--white);
-  margin-bottom: 10px;
+  margin-bottom: 12px;
   margin-top: 20px;
+  line-height: 1.35;
 }
 
-.step-desc { font-size: 0.88rem; color: var(--gray-light); line-height: 1.65; }
+.step-desc {
+  font-size: 0.86rem;
+  color: var(--gray-light);
+  line-height: 1.7;
+}
 
-.how-cta { text-align: center; }
+.step-desc strong {
+  color: rgba(255,255,255,0.75);
+  font-weight: 600;
+}
+
+.how-cta {
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+}
+
+.how-cta-note {
+  font-size: 0.83rem;
+  color: var(--gray);
+  font-style: italic;
+}
+
+@media (max-width: 768px) {
+  .how-highlight { margin-bottom: 36px; font-size: 0.88rem; }
+}
+
 
 /* === PRODUCTS === */
 .products-section {
@@ -1112,6 +1176,135 @@ button { cursor: pointer; border: none; background: none; font-family: inherit; 
   background: var(--gold);
   flex-shrink: 0;
 }
+
+/* === PHONE MOCKUP INSTAGRAM === */
+.phone-mockup-link {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-decoration: none;
+}
+
+.phone-mockup {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+}
+
+.phone-frame {
+  width: 230px;
+  background: #0a0a0a;
+  border-radius: 36px;
+  border: 2px solid rgba(201, 162, 39, 0.25);
+  box-shadow:
+    0 0 0 6px #111,
+    0 0 0 7px rgba(201,162,39,0.12),
+    0 24px 60px rgba(0,0,0,0.7);
+  overflow: hidden;
+  position: relative;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.phone-mockup-link:hover .phone-frame {
+  transform: translateY(-6px);
+  box-shadow:
+    0 0 0 6px #111,
+    0 0 0 7px rgba(201,162,39,0.22),
+    0 32px 70px rgba(0,0,0,0.75);
+}
+
+.phone-notch {
+  height: 28px;
+  background: #0a0a0a;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  z-index: 2;
+}
+
+.phone-speaker {
+  width: 50px;
+  height: 5px;
+  background: #222;
+  border-radius: 3px;
+}
+
+.phone-screen {
+  width: 100%;
+  overflow: hidden;
+  line-height: 0;
+}
+
+.phone-screen-img {
+  width: 100%;
+  height: 420px;
+  object-fit: cover;
+  object-position: top center;
+  display: block;
+  transition: transform 0.5s ease;
+}
+
+.phone-mockup-link:hover .phone-screen-img {
+  transform: scale(1.02);
+}
+
+.phone-bar {
+  height: 24px;
+  background: #0a0a0a;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.phone-home {
+  width: 80px;
+  height: 4px;
+  background: #333;
+  border-radius: 2px;
+}
+
+/* Badge Instagram */
+.phone-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: rgba(201,162,39,0.1);
+  border: 1px solid rgba(201,162,39,0.25);
+  border-radius: 100px;
+  padding: 6px 14px;
+  font-family: var(--font-display);
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  color: var(--gold);
+}
+
+/* CTA abaixo do celular */
+.phone-cta {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-family: var(--font-display);
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: rgba(255,255,255,0.35);
+  transition: color 0.3s ease;
+}
+
+.phone-mockup-link:hover .phone-cta {
+  color: var(--gold);
+}
+
+@media (max-width: 768px) {
+  .phone-frame { width: 200px; }
+  .phone-screen-img { height: 360px; }
+}
+
+/* === FIM PHONE MOCKUP === */
 
 /* === DIFERENCIAIS === */
 .diferenciais-section {
@@ -1746,7 +1939,27 @@ button { cursor: pointer; border: none; background: none; font-family: inherit; 
   gap: 20px;
 }
 
-.cta-emblem { opacity: 0.8; }
+/* Bull crop — mostra só o touro, esconde o texto */
+.cta-bull {
+  width: 160px;
+  height: 130px;
+  overflow: hidden;
+  position: relative;
+  /* fade na parte de baixo para esconder o texto da logo */
+  -webkit-mask-image: linear-gradient(to bottom, black 55%, transparent 90%);
+  mask-image: linear-gradient(to bottom, black 55%, transparent 90%);
+}
+
+.cta-bull-img {
+  width: 160px;
+  height: auto;
+  display: block;
+  /* a imagem tem fundo preto — mix-blend-mode screen remove o preto */
+  mix-blend-mode: screen;
+  filter: drop-shadow(0 4px 20px rgba(201,162,39,0.25));
+}
+
+
 
 .cta-title {
   font-family: var(--font-display);
